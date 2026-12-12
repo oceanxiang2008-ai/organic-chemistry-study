@@ -1,108 +1,82 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102b46">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="有機化学">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>有機化学トレーニング</title>
-<style>
-:root{color-scheme:light;--navy:#102b46;--blue:#2463a6;--bg:#f3f6fa;--ink:#172638;--muted:#64748b;--line:#dce4ed;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-header{background:var(--navy);color:white;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 24px 24px}
-.kicker{font-size:11px;letter-spacing:.12em;opacity:.75}h1{font-size:25px;margin:7px 0 5px}header p{margin:0;color:#d7e5f4;font-size:13px}
-main{max-width:680px;margin:auto;padding:16px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px;box-shadow:0 3px 12px #142b4610}
-.section-title{font-size:15px;font-weight:750;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.topic{border:1px solid var(--line);background:white;border-radius:13px;padding:13px;text-align:left;color:var(--ink);font:inherit}
-.topic.active{border:2px solid var(--blue);background:#edf5ff;padding:12px}
-.topic strong{display:block;font-size:14px}.topic small{color:var(--muted)}
-.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}
-.progress{height:7px;background:#e8edf3;border-radius:9px;overflow:hidden;margin-bottom:17px}.bar{height:100%;background:var(--green);width:0}
-.question{font-size:19px;line-height:1.55;font-weight:750;margin:10px 0 16px}
-.answer{width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:12px;padding:13px;margin:5px 0;font:inherit;color:var(--ink);display:flex;gap:10px;align-items:center}
-.answer .letter{width:27px;height:27px;border-radius:50%;background:#edf2f7;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
-.answer.correct{border:2px solid var(--green);background:#effaf5;padding:12px}.answer.wrong{border:2px solid #c84b4b;background:#fff3f3;padding:12px}
-.explain{background:#f1f6fb;border-radius:12px;padding:13px;font-size:13px;line-height:1.65;margin-top:12px}
-button.primary{border:0;background:var(--blue);color:white;border-radius:12px;padding:14px 16px;width:100%;font-size:15px;font-weight:700;margin-top:12px}
-button:disabled{opacity:.6}.muted{color:var(--muted);font-size:12px}.score{font-size:36px;font-weight:800;color:var(--green);text-align:center}
-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom));z-index:5}
-nav button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:6px 25px}nav button.active{color:var(--blue);font-weight:750}
-#reviewList{font-size:14px;line-height:1.7}.tag{display:inline-block;background:#eaf1f8;color:#34536f;border-radius:20px;padding:4px 9px;font-size:11px}
-</style>
-</head>
-<body>
-<header><div class="kicker">CHEMISTRY / EXAM PREP</div><h1>有機化学トレーニング</h1><p>知識の確認から大学入試レベルの演習まで</p></header>
-<main>
-<section id="study">
- <div class="card">
-  <p class="section-title">学習分野</p>
-  <div class="grid" id="topics"></div>
- </div>
- <div class="card">
-  <div class="meta"><span class="tag" id="topicTag">基礎・構造</span><span id="counter">1 / 5 問</span></div>
-  <div class="progress"><div class="bar" id="bar"></div></div>
-  <div class="question" id="question"></div>
-  <div id="answers"></div>
-  <div id="feedback"></div>
-  <button class="primary" id="next" hidden>次の問題へ →</button>
- </div>
-</section>
-<section id="progressPage" hidden>
- <div class="card"><p class="section-title">学習記録</p><div class="score" id="totalScore">0</div><p class="muted" style="text-align:center">累計正解数</p><div id="reviewList"></div></div>
- <div class="card"><p class="section-title">使い方</p><p class="muted">問題に回答すると、この端末内に学習記録が保存されます。Safariの閲覧データを消去すると記録が消える場合があります。</p></div>
-</section>
-</main>
-<nav><button id="studyTab" class="active">📖 学習</button><button id="progressTab">📊 学習記録</button></nav>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b46"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="有機化学PRO"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>有機化学 PRO</title><style>
+:root{--n:#102b46;--b:#2463a6;--bg:#f3f6fa;--ink:#172638;--muted:#64748b;--line:#dce4ed;--g:#16845b;--r:#bd4545}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;padding-bottom:85px}header{background:linear-gradient(135deg,#102b46,#1d4c76);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 22px 22px}header small{letter-spacing:.15em;opacity:.8}h1{font-size:23px;margin:7px 0}header p{font-size:12px;margin:0;color:#d7e5f4}main{max-width:720px;margin:auto;padding:13px}.view{display:none}.view.on{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #142b4609}h2{font-size:16px;margin:0 0 12px}.muted{font-size:12px;color:var(--muted);line-height:1.7}.stats,.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f3f7fb;border-radius:11px;padding:10px;text-align:center}.stat b{display:block;font-size:21px}.stat small{font-size:10px;color:var(--muted)}.tiles{grid-template-columns:repeat(2,1fr)}button{font:inherit;cursor:pointer}.tile{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:var(--ink);min-height:75px}.tile b{display:block;font-size:13px}.tile small{font-size:11px;color:var(--muted)}.tag{border:1px solid var(--line);background:white;border-radius:20px;padding:7px 10px;font-size:11px;margin:2px}.tag.active{background:#eaf3ff;border-color:var(--b);color:var(--b)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.question{font-size:17px;line-height:1.65;font-weight:750;margin:14px 0}.context,.explain{background:#f2f6fa;padding:12px;border-radius:11px;font-size:13px;line-height:1.75;margin:10px 0}.answer{width:100%;display:flex;gap:9px;text-align:left;border:1px solid var(--line);background:white;border-radius:11px;padding:12px;margin:5px 0;font-size:14px;line-height:1.5;color:var(--ink)}.answer.correct{border:2px solid var(--g);background:#effaf5;padding:11px}.answer.wrong{border:2px solid var(--r);background:#fff4f4;padding:11px}.letter{width:24px;height:24px;flex:none;border-radius:50%;background:#edf2f7;display:grid;place-items:center;font-size:11px;font-weight:bold}.btn{width:100%;border:0;border-radius:11px;background:var(--b);color:white;padding:13px;font-weight:700;margin-top:10px}.btn.light{background:#eaf1f8;color:#21496d}.progress{height:7px;background:#e8edf3;border-radius:8px;overflow:hidden;margin:10px 0}.bar{height:100%;background:var(--g)}.flash{min-height:145px;background:#f7faff;border:1px solid var(--line);border-radius:13px;padding:22px;display:grid;place-content:center;text-align:center;gap:15px}.front{font-size:19px;font-weight:750}.back{font-size:14px;line-height:1.7}nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}nav button{flex:1;border:0;background:none;color:var(--muted);font-size:10px;padding:5px 1px}nav button b{display:block;font-size:18px}nav button.active{color:var(--b);font-weight:800}.item{border-bottom:1px solid var(--line);padding:11px 0;font-size:13px;line-height:1.7}.item:last-child{border:0}.pill{font-size:10px;border-radius:20px;background:#eaf1f8;padding:4px 8px;color:#34536f}@media(min-width:600px){.tiles{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><header><small>ORGANIC CHEMISTRY / EXAM TRAINING</small><h1>有機化学 PRO</h1><p>最難関大学入試を見据えた知識・反応・構造決定演習</p></header><main>
+<section id="home" class="view on"><div class="card"><h2>学習ダッシュボード</h2><div class="stats"><div class="stat"><b id="ha">0</b><small>解答数</small></div><div class="stat"><b id="hr">—</b><small>正答率</small></div><div class="stat"><b id="hm">0</b><small>復習待ち</small></div></div></div><div class="card"><h2>学習メニュー</h2><div class="tiles"><button class="tile" data-go="quiz"><b>🧪 分野別問題演習</b><small>基礎から難関大レベル</small></button><button class="tile" data-go="structure"><b>🔎 構造決定</b><small>実験結果から推理</small></button><button class="tile" data-go="reaction"><b>↗ 反応経路</b><small>試薬・条件・生成物</small></button><button class="tile" data-go="flash"><b>🗂 暗記・知識整理</b><small>官能基・反応・高分子</small></button><button class="tile" data-go="lab"><b>🧫 実験・検出反応</b><small>試薬と観察結果</small></button><button class="tile" data-go="progress"><b>📊 学習履歴</b><small>苦手分野・復習リスト</small></button></div></div><div class="card"><h2>おすすめの学習順</h2><p class="muted">知識整理 → 分野別演習 → 反応経路 → 構造決定 → 間違えた問題の復習。難問では、与えられた条件と確定できる事実を分けて考えましょう。</p></div></section>
+<section id="quiz" class="view"><div class="card"><div class="row"><h2>分野別問題演習</h2><button class="tag" data-go="home">メニューへ</button></div><div id="cats"></div><div class="row"><span class="pill" id="qcat"></span><small id="qnum" class="muted"></small></div><div class="progress"><div id="qbar" class="bar"></div></div><div id="qq" class="question"></div><div id="opts"></div><div id="qexp"></div><button id="qnext" class="btn" hidden>次の問題</button></div></section>
+<section id="structure" class="view"><div class="card"><h2>構造決定演習</h2><p class="muted">分子式・反応性・実験結果を組み合わせて候補を絞ります。</p><div id="scontent"></div></div></section>
+<section id="reaction" class="view"><div class="card"><h2>反応経路・反応式</h2><p class="muted">出発物質、試薬・条件、生成物、反応の種類を確認します。</p><div id="rcontent"></div></div></section>
+<section id="flash" class="view"><div class="card"><div class="row"><h2>暗記・知識整理</h2><span id="fcount" class="pill"></span></div><div id="ftopics"></div><div class="flash"><div id="ffront" class="front"></div><div id="fback" class="back" hidden></div></div><button id="freveal" class="btn light">答えを見る</button><div class="row"><button id="fprev" class="btn light">前へ</button><button id="fnext" class="btn">次へ</button></div></div></section>
+<section id="lab" class="view"><div class="card"><h2>実験・検出反応</h2><p class="muted">試薬と観察結果から何が示唆されるかを確認します。単独の反応だけで断定できない場合の注意点も収録。</p><div id="lablist"></div></div></section>
+<section id="progress" class="view"><div class="card"><h2>学習履歴・苦手分析</h2><div class="stats"><div class="stat"><b id="pa">0</b><small>解答数</small></div><div class="stat"><b id="pc">0</b><small>正解数</small></div><div class="stat"><b id="pr">—</b><small>正答率</small></div></div><h2 style="margin-top:18px">分野別正答率</h2><div id="bycat"></div></div><div class="card"><h2>復習リスト</h2><div id="mistakes"></div><button id="reset" class="btn light">学習履歴をリセット</button></div></section>
+</main><nav><button class="active" data-nav="home"><b>⌂</b>ホーム</button><button data-nav="quiz"><b>✎</b>問題</button><button data-nav="structure"><b>⌕</b>構造</button><button data-nav="reaction"><b>⇄</b>反応</button><button data-nav="flash"><b>▤</b>暗記</button><button data-nav="progress"><b>▥</b>記録</button></nav>
 <script>
-const data={
-"基礎・構造":[
-["エステルに含まれる官能基はどれ？",["−OH","−COO−","−CHO","−COOH"],1,"エステルは R−COO−R′ の構造を持ちます。"],
-["アルデヒドの官能基はどれ？",["−CHO","−COOH","−OH","−NH₂"],0,"アルデヒドは −CHO を持ちます。"],
-["ベンゼンの分子式は？",["C₆H₁₂","C₆H₆","C₆H₁₄","C₆H₅OH"],1,"ベンゼンの分子式は C₆H₆ です。"],
-["カルボン酸に含まれる官能基は？",["−COOH","−CHO","−O−","−COO−"],0,"カルボン酸はカルボキシ基 −COOH を持ちます。"],
-["フェノールの構造上の特徴は？",["ベンゼン環にOHが直接結合","側鎖にOHが結合","COOHを持つ","二重結合を2つ持つ"],0,"フェノールではヒドロキシ基がベンゼン環に直接結合しています。"]],
-"反応・性質":[
-["エタノールを穏やかに酸化すると何が生成する？",["酢酸","アセトアルデヒド","エチレン","ジエチルエーテル"],1,"エタノールは酸化によりアセトアルデヒドになり、さらに酸化すると酢酸になります。"],
-["エチレンに臭素水を加えると？",["青色になる","赤色になる","脱色する","沈殿が生じる"],2,"二重結合に臭素が付加するため、臭素水の赤褐色が消えます。"],
-["エステルの生成反応の組み合わせは？",["アルコールとカルボン酸","アルデヒドとケトン","アルケンと水素","フェノールと塩基"],0,"カルボン酸とアルコールからエステルと水が生成します。"],
-["銀鏡反応を示す代表的な官能基は？",["ヒドロキシ基","アルデヒド基","エーテル結合","エステル結合"],1,"アルデヒドは還元性を示し、銀鏡反応を起こします。"],
-["油脂のけん化で得られるものは？",["グリセリンとセッケン","エタノールと酢酸","ベンゼンと水","アルデヒドと水"],0,"油脂の塩基性加水分解でグリセリンと高級脂肪酸塩ができます。"]],
-"高分子化合物":[
-["エチレンの付加重合でできるものは？",["ナイロン","ポリエチレン","ポリエステル","デンプン"],1,"エチレンが付加重合してポリエチレンになります。"],
-["ナイロン66は何重合でできる？",["付加重合","縮合重合","単独重合","置換反応"],1,"アジピン酸とヘキサメチレンジアミンの縮合重合で生成します。"],
-["デンプンを構成する単糖は？",["フルクトース","グルコース","ガラクトース","リボース"],1,"デンプンはグルコースが多数結合した多糖です。"],
-["塩化ビニルの重合でできるものは？",["ポリスチレン","ポリ塩化ビニル","ポリプロピレン","PET"],1,"塩化ビニルの付加重合でポリ塩化ビニル（PVC）ができます。"],
-["タンパク質を構成する基本単位は？",["脂肪酸","アミノ酸","単糖","ヌクレオチド"],1,"タンパク質は多数のアミノ酸がペプチド結合でつながった高分子です。"]]
-};
-let topic="基礎・構造",idx=0,selected=null,score=0,done=false;
-let stats=JSON.parse(localStorage.getItem("orgChemStats")||'{"correct":0,"attempts":0,"missed":[]}');
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("orgChemStats",JSON.stringify(stats))}
-function renderTopics(){
- $("topics").innerHTML="";
- Object.keys(data).forEach(t=>{let b=document.createElement("button");b.className="topic"+(t===topic?" active":"");b.innerHTML=`<strong>${t}</strong><small>${data[t].length} 問</small>`;b.onclick=()=>{topic=t;idx=0;selected=null;score=0;done=false;renderTopics();renderQuestion()};$("topics").append(b)})
-}
-function renderQuestion(){
- const q=data[topic][idx];$("topicTag").textContent=topic;$("counter").textContent=`${idx+1} / ${data[topic].length} 問`;$("bar").style.width=`${(idx+1)/data[topic].length*100}%`;$("question").textContent=q[0];$("answers").innerHTML="";$("feedback").innerHTML="";$("next").hidden=true;
- q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${a}</span>`;b.onclick=()=>answer(i);$("answers").append(b)})
-}
-function answer(i){
- if(selected!==null)return;selected=i;const q=data[topic][idx],buttons=[...$("answers").children];stats.attempts++;
- if(i===q[2]){score++;stats.correct++}else{stats.missed.unshift({topic,question:q[0],answer:q[1][q[2]]});stats.missed=stats.missed.slice(0,20)}
- save();buttons.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
- $("feedback").innerHTML=`<div class="explain"><strong>${i===q[2]?"正解！":"不正解"}</strong><br>${q[3]}</div>`;$("next").hidden=false;$("next").textContent=idx===data[topic].length-1?"結果を見る →":"次の問題へ →"
-}
-$("next").onclick=()=>{if(idx<data[topic].length-1){idx++;selected=null;renderQuestion()}else{done=true;$("question").textContent="この分野の学習終了！";$("answers").innerHTML="";$("feedback").innerHTML=`<div class="score">${score} / ${data[topic].length}</div><p style="text-align:center">正答率 ${Math.round(score/data[topic].length*100)}%</p>`;$("next").textContent="もう一度挑戦";$("next").onclick=()=>{idx=0;selected=null;score=0;done=false;renderQuestion();$("next").onclick=nextHandler}}};
-function nextHandler(){$("next").click()}
-function showPage(page){$("study").hidden=page!=="study";$("progressPage").hidden=page!=="progress";$("studyTab").classList.toggle("active",page==="study");$("progressTab").classList.toggle("active",page==="progress");if(page==="progress"){ $("totalScore").textContent=stats.correct;$("reviewList").innerHTML="<p><b>解答数：</b>"+stats.attempts+"</p><p><b>間違えた問題（直近20件）</b></p>"+(stats.missed.length?stats.missed.map(x=>`<p>・${x.topic}：${x.question}<br><span class=\"muted\">正解：${x.answer}</span></p>`).join(""):"<p class=\"muted\">まだありません。</p>")}}
-$("studyTab").onclick=()=>showPage("study");$("progressTab").onclick=()=>showPage("progress");
-renderTopics();renderQuestion();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script>
-</body></html>
+const Q={
+"脂肪族・官能基":[
+["第一級アルコールを穏やかに酸化したとき、最初に得られる化合物は？",["ケトン","アルデヒド","カルボン酸","エーテル"],1,"R−CH₂OHは酸化でR−CHOとなり、さらに酸化されるとカルボン酸になります。"],
+["2-プロパノールを酸化すると主に何が生じる？",["プロパナール","プロパン酸","アセトン","プロペン"],2,"第二級アルコールR₂CHOHの酸化ではケトンR₂C=Oが生じます。"],
+["酢酸とエタノールから酢酸エチルを得る反応は？",["付加重合","エステル化","けん化","脱水素"],1,"カルボン酸とアルコールからエステルと水が生じる平衡反応です。"],
+["アセトアルデヒドに銀鏡反応を行うと？",["銀が析出する","赤褐色沈殿","青色溶液","変化しない"],0,"アルデヒドは還元性を示し、銀(I)イオンを還元して金属銀を析出させます。"],
+["カルボン酸の酸性を示す説明として適切なのは？",["水中でH⁺を与える","必ず完全電離する","塩基と反応しない","すべて強酸"],0,"カルボキシ基の水素が電離し、カルボキシラートイオンは共鳴で安定化されます。"],
+["エチレンに臭素を付加させた生成物は？",["ブロモエタン","1,2-ジブロモエタン","クロロエタン","エタノール"],1,"二重結合に臭素分子が付加し、隣接炭素にBrが1個ずつ結合します。"],
+["アセチレンの水和後、互変異性化して得られるものは？",["エタノール","アセトアルデヒド","酢酸","エチレン"],1,"水和で生じるエノールが互変異性化してアセトアルデヒドになります。"],
+["エーテルの一般的な構造は？",["R−CO−R′","R−O−R′","R−COOH","R−CHO"],1,"エーテルは酸素原子が2つの炭化水素基をつなぐ構造です。"]],
+"芳香族":[
+["フェノールがNaOH水溶液に溶ける主な理由は？",["酸として塩をつくる","塩基として中和する","付加反応する","重合する"],0,"フェノールは弱酸性を示し、NaOHと反応して水溶性のフェノキシドを生じます。"],
+["ベンゼンの代表的な反応形式は？",["求核付加","求電子置換","ラジカル付加のみ","加水分解"],1,"芳香族性を保ちやすい求電子置換反応が代表的です。"],
+["トルエンの側鎖を強く酸化したときの生成物は？",["フェノール","安息香酸","ベンズアルデヒドのみ","アニリン"],1,"ベンジル位に水素をもつ側鎖は強い酸化でカルボキシ基になります。"],
+["アニリンが塩酸に溶けやすくなる理由は？",["塩基性を示し塩をつくる","酸化される","エステル化する","重合する"],0,"アミノ基がプロトンを受け取り、アニリニウム塩となります。"],
+["フェノールに臭素水を加えたときの典型的な観察は？",["赤色沈殿","白色沈殿と脱色","銀鏡","気体発生"],1,"2,4,6-トリブロモフェノールの白色沈殿を生じます。"],
+["ニトロベンゼンを還元すると得られる代表的化合物は？",["アニリン","フェノール","安息香酸","トルエン"],0,"ニトロ基−NO₂が還元され、アミノ基−NH₂になります。"]],
+"高分子・天然物":[
+["ナイロン66の原料の組み合わせは？",["アジピン酸＋ヘキサメチレンジアミン","テレフタル酸＋エチレングリコール","乳酸のみ","スチレンのみ"],0,"二価カルボン酸とジアミンの縮合重合でポリアミドができます。"],
+["PETの原料の組み合わせは？",["アジピン酸＋ジアミン","テレフタル酸＋エチレングリコール","グルコース＋果糖","フェノール＋ホルムアルデヒド"],1,"テレフタル酸とエチレングリコールの縮合重合でPETができます。"],
+["デンプンの構成単位は？",["α-グルコース","β-フルクトース","アミノ酸","グリセリン"],0,"デンプンはα-グルコースを主な構成単位とする多糖です。"],
+["セルロースのグルコース結合様式は？",["α-1,4結合","β-1,4結合","ペプチド結合","エステル結合"],1,"セルロースはβ-グルコースがβ-1,4-グリコシド結合で連なります。"],
+["タンパク質の一次構造をつくる結合は？",["水素結合","ペプチド結合","グリコシド結合","エステル結合"],1,"アミノ酸同士が脱水縮合してペプチド結合を形成します。"],
+["油脂のけん化で生じるものは？",["グリセリンと高級脂肪酸塩","グルコースと脂肪酸","アルコールとアルデヒド","アミノ酸と水"],0,"油脂の塩基性加水分解でグリセリンとセッケンができます。"]],
+"計算・組成":[
+["炭化水素1 molの完全燃焼でCO₂が2 mol、H₂Oが3 mol生じた。分子式は？",["C₂H₆","C₂H₄","C₃H₆","C₃H₈"],0,"炭素数は2、水素数は水3 molから6。よってC₂H₆です。"],
+["分子式C₄H₁₀の構造異性体は何種類？",["1","2","3","4"],1,"直鎖ブタンと分岐した2-メチルプロパンの2種類です。"],
+["分子式C₃H₈Oの構造異性体として存在する組み合わせは？",["アルコール2種とエーテル1種","アルコール1種のみ","アルデヒド2種","カルボン酸1種"],0,"1-プロパノール、2-プロパノール、メトキシエタンの3種類です。"],
+["C・H・O化合物でCとHの物質量比が1:2。最簡式のC:H比は？",["1:1","1:2","2:1","2:3"],1,"与えられた原子比を最簡整数比にできます。酸素量は別途求めます。"]]};
+const S=[
+["未知物質A","分子式C₃H₆O。銀鏡反応陽性。還元すると第一級アルコールになる。","Aの構造は？",["CH₃COCH₃","CH₃CH₂CHO","CH₃COOH","CH₂=CHCH₂OH"],1,"銀鏡反応陽性からアルデヒドが候補。還元で1-プロパノールになるプロパナールCH₃CH₂CHOが適切です。"],
+["未知物質B","分子式C₄H₈O₂。炭酸水素ナトリウム水溶液を加えると気体が発生する。","強く示唆される官能基は？",["エステル基","カルボキシ基","アルデヒド基","エーテル結合"],1,"カルボン酸と炭酸水素ナトリウムの反応でCO₂が発生します。ただしこの情報だけでは異性体の特定まではできません。"],
+["芳香族化合物C","分子式C₆H₆O。NaOH水溶液に溶け、臭素水で白色沈殿を生じる。","Cとして最も適切なのは？",["ベンジルアルコール","フェノール","アニソール","シクロヘキサノール"],1,"フェノールは弱酸性でNaOHと反応し、臭素水で2,4,6-トリブロモフェノールを生じます。"],
+["化合物D","分子式C₂H₄O₂。銀鏡反応陰性。NaHCO₃水溶液と反応してCO₂を発生する。","Dとして整合する化合物は？",["アセトアルデヒド","酢酸","酢酸メチル","エチレングリコール"],1,"CO₂発生はカルボン酸を示唆し、C₂H₄O₂に該当する酢酸が整合します。"],
+["元素分析と分子量","C・H・O化合物Eの最簡式はCH₂O。分子量は60。","Eの分子式は？",["CH₂O","C₂H₄O₂","C₃H₆O₃","C₂H₂O₂"],1,"最簡式量は30。60/30=2なので分子式はC₂H₄O₂です。"]];
+const R=[
+["エタノール","酸化（穏やか）","アセトアルデヒド","第一級アルコールの酸化。さらに酸化すると酢酸。"],
+["エタノール","濃硫酸・約170℃","エチレン","分子内脱水。約140℃では分子間脱水が優先しやすい。"],
+["エタノール＋酢酸","濃硫酸、加熱","酢酸エチル＋水","エステル化。可逆反応。"],
+["エチレン","臭素","1,2-ジブロモエタン","二重結合への付加反応。臭素水の脱色。"],
+["エチレン","水・酸触媒","エタノール","アルケンの水和反応。"],
+["ベンゼン","濃硝酸・濃硫酸、加熱","ニトロベンゼン","ニトロ化。芳香族求電子置換反応。"],
+["ニトロベンゼン","Sn/HClなどで還元後、塩基処理","アニリン","ニトロ基がアミノ基へ還元される。"],
+["トルエン","熱KMnO₄など強酸化","安息香酸","ベンジル位に水素をもつ側鎖は酸化でカルボキシ基になる。"],
+["フェノール","臭素水","2,4,6-トリブロモフェノール","白色沈殿を生じ、臭素水が脱色する。"],
+["酢酸エチル","NaOH水溶液、加熱","酢酸ナトリウム＋エタノール","エステルの塩基性加水分解。"]];
+const F=[
+["アルコールの官能基","−OH（ヒドロキシ基）"],["アルデヒドの官能基","−CHO"],["ケトンの官能基",">C=O（カルボニル基）"],["カルボン酸の官能基","−COOH（カルボキシ基）"],["エステルの構造","R−COO−R′"],["エーテルの構造","R−O−R′"],["第一級アルコールの酸化","アルデヒドを経てカルボン酸になる。"],["第二級アルコールの酸化","ケトンになる。"],["銀鏡反応を示す代表的官能基","アルデヒド基。還元性を示す。"],["ヨードホルム反応の沈殿","黄色のCHI₃。"],["フェノールと臭素水","脱色し、白色沈殿を生じる。"],["フェノールとNaOH","フェノキシド塩を生じる。"],["カルボン酸とNaHCO₃","CO₂が発生する。"],["エステル化の生成物","エステルと水。"],["油脂のけん化","グリセリンと高級脂肪酸塩。"],["ナイロン66の原料","アジピン酸＋ヘキサメチレンジアミン。"],["PETの原料","テレフタル酸＋エチレングリコール。"],["デンプンの構成単位","α-グルコース。"],["セルロースの構成単位","β-グルコース。"],["タンパク質をつなぐ結合","ペプチド結合。"],["付加重合の例","エチレンからポリエチレン。"],["縮合重合の例","ナイロン66、PET。"]];
+const L=[
+["銀鏡反応","アンモニア性硝酸銀水溶液を加えて温める","試験管内壁に銀が析出","アルデヒドなど還元性物質","ケトン一般は通常陰性。還元性糖など例外に注意。"],
+["フェーリング反応","フェーリング液を加えて加熱","赤褐色の酸化銅(I)沈殿","アルデヒドなど還元性物質","芳香族アルデヒドは反応性が異なる場合があります。"],
+["ヨードホルム反応","ヨウ素と水酸化ナトリウムを加える","黄色のCHI₃沈殿","CH₃CO−または酸化でその形になる構造","エタノール、アセトアルデヒド、メチルケトンなどが陽性。"],
+["炭酸水素ナトリウム反応","NaHCO₃水溶液を加える","CO₂の発泡","カルボン酸","フェノールは通常CO₂を発生しません。"],
+["臭素水反応","臭素水を加える","赤褐色が脱色","アルケン・アルキンなど","フェノールやアニリンも脱色するため、単独で不飽和結合と断定しない。"],
+["塩化鉄(III)反応","FeCl₃水溶液を加える","紫・青・赤などの呈色","フェノール性ヒドロキシ基など","呈色は構造により異なり、色だけで一律に決められません。"]];
+let st=JSON.parse(localStorage.getItem("orgPro")||'{"a":0,"c":0,"by":{},"miss":[]}'),cat=Object.keys(Q)[0],qi=0,answered=false,si=0,sa=false,fi=0;
+const $=x=>document.getElementById(x);function save(){localStorage.setItem("orgPro",JSON.stringify(st))}function stats(){ $("ha").textContent=st.a;$("hr").textContent=st.a?Math.round(st.c/st.a*100)+"%":"—";$("hm").textContent=st.miss.length}
+function record(k,item,ok){st.a++;if(ok)st.c++;st.by[k]??={a:0,c:0};st.by[k].a++;if(ok)st.by[k].c++;else{st.miss.unshift({k,item,date:new Date().toLocaleDateString("ja-JP")});st.miss=st.miss.slice(0,50)}save();stats()}
+function go(id){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$(id).classList.add("on");document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("active",x.dataset.nav===id));if(id==="structure")renderS();if(id==="reaction")renderR();if(id==="flash")renderF();if(id==="lab")renderL();if(id==="progress")renderP();window.scrollTo(0,0)}
+document.querySelectorAll("[data-go],[data-nav]").forEach(b=>b.onclick=()=>go(b.dataset.go||b.dataset.nav));
+function topics(){ $("cats").innerHTML="";Object.keys(Q).forEach(k=>{let b=document.createElement("button");b.className="tag"+(k===cat?" active":"");b.textContent=k;b.onclick=()=>{cat=k;qi=0;answered=false;topics();renderQ()};$("cats").append(b)})}
+function renderQ(){let q=Q[cat][qi];$("qcat").textContent=cat;$("qnum").textContent=`${qi+1} / ${Q[cat].length}`;$("qbar").style.width=(qi+1)/Q[cat].length*100+"%";$("qq").textContent=q[0];$("opts").innerHTML="";$("qexp").innerHTML="";$("qnext").hidden=true;q[1].forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${v}</span>`;b.onclick=()=>{if(answered)return;answered=true;let ok=i===q[2];record(cat,q[0],ok);[...$("opts").children].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add("correct");if(j===i&&!ok)x.classList.add("wrong")});$("qexp").innerHTML=`<div class="explain"><b>${ok?"正解":"不正解"}</b><br>${q[3]}</div>`;$("qnext").hidden=false;$("qnext").textContent=qi===Q[cat].length-1?"分野を終了":"次の問題"};$("opts").append(b)})}
+$("qnext").onclick=()=>{qi=(qi+1)%Q[cat].length;answered=false;renderQ()};
+function renderS(){let p=S[si];sa=false;$("scontent").innerHTML=`<span class="pill">${si+1} / ${S.length}</span><h3>${p[0]}</h3><div class="context">${p[1]}</div><div class="question">${p[2]}</div><div id="sopts"></div><div id="sexp"></div><button class="btn" id="snext">次の構造決定問題</button>`;p[3].forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${v}</span>`;b.onclick=()=>{if(sa)return;sa=true;let ok=i===p[4];record("構造決定",p[0],ok);[...$("sopts").children].forEach((x,j)=>{x.disabled=true;if(j===p[4])x.classList.add("correct");if(j===i&&!ok)x.classList.add("wrong")});$("sexp").innerHTML=`<div class="explain"><b>${ok?"正解":"不正解"}</b><br>${p[5]}</div>`};$("sopts").append(b)});$("snext").onclick=()=>{si=(si+1)%S.length;renderS()}}
+function renderR(){$("rcontent").innerHTML=R.map((r,i)=>`<div class="item"><b>${i+1}. ${r[0]}</b><div class="muted">試薬・条件：${r[1]}</div><div>↓</div><b>${r[2]}</b><div class="muted">${r[3]}</div></div>`).join("")}
+function renderF(){let cats=["すべて","官能基","反応","高分子"];let arr=F.filter(x=>catF==="すべて"||(catF==="官能基"&&/官能基|構造/.test(x[0]))||(catF==="反応"&&/酸化|エステル|けん化|反応|重合/.test(x[0]))||(catF==="高分子"&&/ナイロン|PET|デンプン|セルロース|タンパク質|重合/.test(x[0])));$("ftopics").innerHTML=cats.map(c=>`<button class="tag ${catF===c?"active":""}" data-fcat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-fcat]").forEach(b=>b.onclick=()=>{catF=b.dataset.fcat;fi=0;renderF()});if(fi>=arr.length)fi=0;$("fcount").textContent=`${fi+1} / ${arr.length}`;$("ffront").textContent=arr[fi][0];$("fback").textContent=arr[fi][1];$("fback").hidden=true;$("freveal").textContent="答えを見る";$("freveal").onclick=()=>{$("fback").hidden=!$("fback").hidden;$("freveal").textContent=$("fback").hidden?"答えを見る":"答えを隠す"};$("fprev").onclick=()=>{fi=(fi-1+arr.length)%arr.length;renderF()};$("fnext").onclick=()=>{fi=(fi+1)%arr.length;renderF()}}
+let catF="すべて";function renderL(){$("lablist").innerHTML=L.map((x,i)=>`<div class="item"><b>${i+1}. ${x[0]}</b><p class="muted">試薬・操作：${x[1]}<br>観察：${x[2]}</p><button class="tag" data-lab="${i}">判定・注意点を見る</button><div class="explain" id="lab${i}" hidden><b>示唆：</b>${x[3]}<br><b>注意：</b>${x[4]}</div></div>`).join("");document.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>{$("lab"+b.dataset.lab).hidden=!$("lab"+b.dataset.lab).hidden;b.textContent=$("lab"+b.dataset.lab).hidden?"判定・注意点を見る":"閉じる"})}
+function renderP(){$("pa").textContent=st.a;$("pc").textContent=st.c;$("pr").textContent=st.a?Math.round(st.c/st.a*100)+"%":"—";$("bycat").innerHTML=Object.entries(st.by).map(([k,v])=>{let n=Math.round(v.c/v.a*100);return `<div class="item"><div class="row"><b>${k}</b><span>${v.c}/${v.a}（${n}%）</span></div><div class="progress"><div class="bar" style="width:${n}%"></div></div></div>`}).join("")||'<p class="muted">まだ記録がありません。</p>';$("mistakes").innerHTML=st.miss.map(x=>`<div class="item"><span class="pill">${x.k}</span><br>${x.item}<div class="muted">${x.date}</div></div>`).join("")||'<p class="muted">間違えた問題はまだありません。</p>'}
+$("reset").onclick=()=>{if(confirm("学習履歴を削除しますか？")){st={a:0,c:0,by:{},miss:[]};save();renderP();stats()}};topics();renderQ();stats();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
